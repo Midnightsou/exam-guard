@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamGuard — Violation</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+
+  <div id="examguard-overlay">
+    <div class="overlay-card">
+
+      <div class="overlay-icon">🚫</div>
+
+      <h1 class="overlay-title">Exam Terminated</h1>
+
+      <p class="overlay-violation" id="violationMsg">Exam violation detected.</p>
+
+      <div class="overlay-divider"></div>
+
+      <p class="overlay-message">
+        Your exam has been automatically submitted.<br />
+        This incident has been recorded.
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    // Read violation type from URL hash e.g. overlay.html#TAB_SWITCH
+    const VIOLATION_MESSAGES = {
+      TAB_SWITCH:         "Tab switching detected.",
+      COPY_PASTE:         "Copy / paste attempt detected.",
+      DEVTOOLS:           "Developer tools access detected.",
+      SCREEN_CAPTURE:     "Screen capture or recording detected.",
+      DOM_MUTATION:       "Page tampering detected.",
+      FULLSCREEN_EXIT:    "Fullscreen violation detected.",
+      KEYBOARD_SHORTCUT:  "Restricted keyboard shortcut detected.",
+      DEFAULT:            "Exam violation detected.",
+    };
+
+    const violationType = window.location.hash.replace("#", "") || "DEFAULT";
+    const msg = VIOLATION_MESSAGES[violationType] || VIOLATION_MESSAGES.DEFAULT;
+    document.getElementById("violationMsg").textContent = msg;
+
+    // Block all keyboard and mouse interaction inside the iframe
+    document.addEventListener("keydown",     (e) => e.preventDefault(), true);
+    document.addEventListener("contextmenu", (e) => e.preventDefault(), true);
+    document.addEventListener("mousedown",   (e) => e.preventDefault(), true);
+  </script>
+
+</body>
+</html>

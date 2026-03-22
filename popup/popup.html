@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamGuard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <span class="logo-text">ExamGuard</span>
+      </div>
+      <span class="version" id="version">v1.0.0</span>
+    </div>
+
+    <!-- Status Card -->
+    <div class="status-card" id="statusCard">
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-label" id="statusLabel">Checking...</span>
+      </div>
+      <p class="status-desc" id="statusDesc">Scanning current page...</p>
+    </div>
+
+    <!-- Detection Modules List -->
+    <div class="modules-section">
+      <p class="section-title">Active Detectors</p>
+      <ul class="modules-list">
+        <li class="module-item">
+          <span class="module-icon">🔀</span>
+          <span class="module-name">Tab Switching</span>
+          <span class="module-badge active">ON</span>
+        </li>
+        <li class="module-item">
+          <span class="module-icon">📋</span>
+          <span class="module-name">Copy / Paste</span>
+          <span class="module-badge active">ON</span>
+        </li>
+        <li class="module-item">
+          <span class="module-icon">🔧</span>
+          <span class="module-name">DevTools (F12)</span>
+          <span class="module-badge active">ON</span>
+        </li>
+        <li class="module-item">
+          <span class="module-icon">📹</span>
+          <span class="module-name">Screen Capture</span>
+          <span class="module-badge active">ON</span>
+        </li>
+        <li class="module-item">
+          <span class="module-icon">🧬</span>
+          <span class="module-name">DOM Tampering</span>
+          <span class="module-badge active">ON</span>
+        </li>
+        <li class="module-item">
+          <span class="module-icon">⛶</span>
+          <span class="module-name">Fullscreen Violation</span>
+          <span class="module-badge active">ON</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Manual Activate Button (for pages not auto-detected) -->
+    <button class="activate-btn" id="activateBtn">
+      Activate on This Page
+    </button>
+
+    <p class="footer-note">Silent enforcement · No data stored</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
